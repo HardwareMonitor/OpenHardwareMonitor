@@ -553,7 +553,9 @@ internal sealed partial class MainForm : Form
     private void InitializeTheme()
     {
         ToolStripRadioButtonMenuItem.DisplayAsCheckboxes = true;
-        mainMenu.Renderer = new ThemedToolStripRenderer();
+        // the menu under a standard title (no title drawn by the program) is drawn by the manager renderer
+        ToolStripManager.Renderer = new ThemedToolStripRenderer();
+        ThemedWindowTitle.Attach(this, mainMenu, WindowTitleStyle.ThemeColors);
         treeContextMenu.Renderer = new ThemedToolStripRenderer();
         ThemedVScrollIndicator.AddToControl(treeView);
         ThemedHScrollIndicator.AddToControl(treeView);

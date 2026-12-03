@@ -76,6 +76,9 @@
     <Compile Include="$(CommonSourcesDir)sergiye.Common.UI\Themes\CustomTheme.cs" Link="Common\Themes\CustomTheme.cs" />
     <Compile Include="$(CommonSourcesDir)sergiye.Common.UI\Themes\ThemeDraw.cs" Link="Common\Themes\ThemeDraw.cs" />
     <Compile Include="$(CommonSourcesDir)sergiye.Common.UI\Themes\ThemedToolStripRenderer.cs" Link="Common\Themes\ThemedToolStripRenderer.cs" />
+    <Compile Include="$(CommonSourcesDir)sergiye.Common.UI\Themes\ThemedProfessionalRenderer.cs" Link="Common\Themes\ThemedProfessionalRenderer.cs" />
+    <Compile Include="$(CommonSourcesDir)sergiye.Common.UI\Themes\ThemedTitleBar.cs" Link="Common\Themes\ThemedTitleBar.cs" />
+    <Compile Include="$(CommonSourcesDir)sergiye.Common.UI\Themes\ThemedWindowTitle.cs" Link="Common\Themes\ThemedWindowTitle.cs" />
     <Compile Include="$(CommonSourcesDir)sergiye.Common.UI\Themes\ThemedHScrollIndicator.cs" Link="Common\Themes\ThemedHScrollIndicator.cs" />
     <Compile Include="$(CommonSourcesDir)sergiye.Common.UI\Themes\ThemedVScrollIndicator.cs" Link="Common\Themes\ThemedVScrollIndicator.cs" />
     <EmbeddedResource Include="$(CommonSourcesDir)themes\*.json" Link="Resources\themes\%(Filename)%(Extension)" />
