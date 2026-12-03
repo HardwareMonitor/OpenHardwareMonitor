@@ -68,13 +68,17 @@ internal class PlotPanel : UserControl
         SuspendLayout();
         Controls.Add(_plot);
         ResumeLayout(true);
-        _plot.ShowTracker(new TrackerHitResult());
-        _plot.HideTracker();
-        foreach (Control plotControl in _plot.Controls)
+        // the tracker label is created by the PlotView on the first click, after the theme was applied to the form;
+        // it is added to the PlotView before the PlotView sets its own colors
+        _plot.ControlAdded += (_, e) =>
         {
-            plotControl.BackColor = Theme.Current.BackgroundColor;
-            plotControl.ForeColor = Theme.Current.ForegroundColor;
-        }
+            ApplyTheme(e.Control);
+            e.Control.BackColorChanged += (s, _) =>
+            {
+                if (s is Control c && c.BackColor != Theme.Current.BackgroundColor)
+                    c.BackColor = Theme.Current.BackgroundColor;
+            };
+        };
         ApplyTheme();
         Theme.OnCurrentChanged += ApplyTheme;
         Disposed += (_, _) => Theme.OnCurrentChanged -= ApplyTheme;
@@ -107,8 +111,16 @@ internal class PlotPanel : UserControl
                               (int)(from.B + (to.B - from.B) * ratio));
     }
 
+    private static void ApplyTheme(Control control)
+    {
+        control.BackColor = Theme.Current.BackgroundColor;
+        control.ForeColor = Theme.Current.ForegroundColor;
+    }
+
     public void ApplyTheme()
     {
+        foreach (Control plotControl in _plot.Controls)
+            ApplyTheme(plotControl);
         _model.Background = Theme.Current.BackgroundColor.ToOxyColor();
         _model.PlotAreaBorderColor = Theme.Current.ForegroundColor.ToOxyColor();
         foreach (Axis axis in _model.Axes)
