@@ -11,34 +11,39 @@ namespace Aga.Controls.Tree
 	{
 		public void AutoSizeColumn(TreeColumn column)
 		{
+			int width = GetColumnContentWidth(column);
+			if (width > 0)
+				column.Width = width;
+		}
+
+		/// <summary>
+		/// Returns the width needed to show the widest content of the column, including the nodes inside collapsed ones.
+		/// </summary>
+		public int GetColumnContentWidth(TreeColumn column)
+		{
 			if (!Columns.Contains(column))
 				throw new ArgumentException("column");
 
-			DrawContext context = new DrawContext();
-			context.Graphics = Graphics.FromImage(new Bitmap(1, 1));
-			context.Font = Font;
+			int indent = GetScaledSize(_indent, false);
 			int res = 0;
-			for (int row = 0; row < RowCount; row++)
+			foreach (TreeNodeAdv node in AllNodes)
 			{
-				if (row < RowMap.Count)
+				int w = 0;
+				foreach (NodeControl nc in NodeControls)
 				{
-					int w = 0;
-					TreeNodeAdv node = RowMap[row];
-					foreach (NodeControl nc in NodeControls)
-					{
-						if (nc.ParentColumn == column)
-							w += nc.GetActualSize(node, _measureContext).Width;
-					}
-					if (column.Index == 0)
-					{
-						w += node.Level * _indent + LeftMargin;
-					}
-					res = Math.Max(res, w);
+					if (nc.ParentColumn == column)
+						w += nc.GetActualSize(node, _measureContext).Width;
 				}
+				if (column.Index == 0)
+				{
+					w += (node.Level - 1) * indent + LeftMargin;
+					if (ShowPlusMinus)
+						w += _plusMinus.GetActualSize(node, _measureContext).Width;
+				}
+				res = Math.Max(res, w);
 			}
 
-			if (res > 0)
-				column.Width = res;
+			return res;
 		}
 
 		private void CreatePens()

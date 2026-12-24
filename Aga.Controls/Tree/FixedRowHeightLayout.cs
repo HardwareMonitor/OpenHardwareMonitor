@@ -43,6 +43,9 @@ namespace Aga.Controls.Tree
 
 		public int GetRowAt(Point point)
 		{
+			if (point.Y < _treeView.ColumnHeaderHeight)
+				return -1;
+
 			point = new Point(point.X, point.Y + _treeView.FirstVisibleRow * _rowHeight - _treeView.ColumnHeaderHeight);
 			return point.Y / _rowHeight;
 		}

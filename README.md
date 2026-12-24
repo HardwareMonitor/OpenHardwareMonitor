@@ -37,7 +37,7 @@ Motherboards, CPU, RAM and batteries are enabled by default. Other groups are di
 
 ### Main window
 
-- **Sensor tree** - hardware devices are grouped by type; every sensor shows its current `Value`, `Min` and `Max`. Columns can be toggled in `View > Columns`.
+- **Sensor tree** - hardware devices are grouped by type; every sensor shows its current `Value`, `Min` and `Max`. Columns can be toggled in `View > Columns`; `Fit to Content` there places the values right after the longest sensor name instead of the right edge of the window.
 - **Reset Min/Max** (`View`) - restarts min/max tracking for all sensors.
 - **Show Hidden Sensors** (`View`).
 - **Hide Menu** (`View`) - hides the menu bar; press `Alt` to show it again.

@@ -65,6 +65,8 @@ namespace OpenHardwareMonitor.UI
       this.valueMenuItem = new System.Windows.Forms.ToolStripMenuItem();
       this.minMenuItem = new System.Windows.Forms.ToolStripMenuItem();
       this.maxMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+      this.columnsSeparatorMenuItem = new System.Windows.Forms.ToolStripSeparator();
+      this.fitColumnsMenuItem = new System.Windows.Forms.ToolStripMenuItem();
       this.optionsMenuItem = new System.Windows.Forms.ToolStripMenuItem();
       this.startMinMenuItem = new System.Windows.Forms.ToolStripMenuItem();
       this.minTrayMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -555,7 +557,9 @@ namespace OpenHardwareMonitor.UI
       this.columnsMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.valueMenuItem,
             this.minMenuItem,
-            this.maxMenuItem});
+            this.maxMenuItem,
+            this.columnsSeparatorMenuItem,
+            this.fitColumnsMenuItem});
       this.columnsMenuItem.Name = "columnsMenuItem";
       this.columnsMenuItem.Size = new System.Drawing.Size(188, 22);
       this.columnsMenuItem.Text = "Columns";
@@ -577,6 +581,17 @@ namespace OpenHardwareMonitor.UI
       this.maxMenuItem.Name = "maxMenuItem";
       this.maxMenuItem.Size = new System.Drawing.Size(102, 22);
       this.maxMenuItem.Text = "Max";
+      //
+      // columnsSeparatorMenuItem
+      //
+      this.columnsSeparatorMenuItem.Name = "columnsSeparatorMenuItem";
+      this.columnsSeparatorMenuItem.Size = new System.Drawing.Size(145, 6);
+      //
+      // fitColumnsMenuItem
+      //
+      this.fitColumnsMenuItem.Name = "fitColumnsMenuItem";
+      this.fitColumnsMenuItem.Size = new System.Drawing.Size(148, 22);
+      this.fitColumnsMenuItem.Text = "Fit to Content";
       //
       // optionsMenuItem
       //
@@ -1168,6 +1183,8 @@ namespace OpenHardwareMonitor.UI
         private System.Windows.Forms.ToolStripMenuItem valueMenuItem;
         private System.Windows.Forms.ToolStripMenuItem minMenuItem;
         private System.Windows.Forms.ToolStripMenuItem maxMenuItem;
+        private System.Windows.Forms.ToolStripSeparator columnsSeparatorMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem fitColumnsMenuItem;
         private System.Windows.Forms.ToolStripMenuItem temperatureUnitsMenuItem;
         private System.Windows.Forms.ToolStripSeparator webMenuItemSeparator;
         private System.Windows.Forms.ToolStripMenuItem celsiusMenuItem;
