@@ -145,6 +145,72 @@ internal class RyzenSMU
                 //{ 371, new SmuSensorType { Name = "Core #15 (Effective)", Type = SensorType.Clock, Scale = 1000 } },
                 //{ 372, new SmuSensorType { Name = "Core #16 (Effective)", Type = SensorType.Clock, Scale = 1000 } }
             }
+        },
+        {
+            // Zen 5 (Granite Ridge desktop). Same layout as 0x00621202, except that indices 0 and 1 stay zero:
+            // the PPT limit is at 2 and the PPT held against that limit is at 277 (3 and 26 are faster, noisier copies of it).
+            0x00620205, new Dictionary<uint, SmuSensorType>
+            {
+                { 2, new SmuSensorType { Name = "CPU PPT Limit", Type = SensorType.Power, Scale = 1 } },
+                { 277, new SmuSensorType { Name = "CPU PPT", Type = SensorType.Power, Scale = 1 } },
+                { 8, new SmuSensorType { Name = "TDC Limit", Type = SensorType.Current, Scale = 1 } },
+                { 63, new SmuSensorType { Name = "EDC Limit", Type = SensorType.Current, Scale = 1 } },
+                { 9, new SmuSensorType { Name = "TDC", Type = SensorType.Current, Scale = 1 } },
+                { 51, new SmuSensorType { Name = "EDC", Type = SensorType.Current, Scale = 1 } },
+                { 10, new SmuSensorType { Name = "CPU Temperature Limit", Type = SensorType.Temperature, Scale = 1 } },
+                { 11, new SmuSensorType { Name = "Package", Type = SensorType.Temperature, Scale = 1 } },
+                { 595, new SmuSensorType { Name = "L3 (CCD1)", Type = SensorType.Temperature, Scale = 1 } },
+                { 596, new SmuSensorType { Name = "L3 (CCD2)", Type = SensorType.Temperature, Scale = 1 } },
+                { 278, new SmuSensorType { Name = "IOD Hotspot", Type = SensorType.Temperature, Scale = 1 } },
+                { 52, new SmuSensorType { Name = "VDDCR VDD", Type = SensorType.Temperature, Scale = 1 } },
+                { 57, new SmuSensorType { Name = "VDDCR SoC", Type = SensorType.Temperature, Scale = 1 } },
+                { 62, new SmuSensorType { Name = "VDD Misc", Type = SensorType.Temperature, Scale = 1 } },
+                { 21, new SmuSensorType { Name = "SoC Power", Type = SensorType.Power, Scale = 1 } },
+                { 54, new SmuSensorType { Name = "SoC Voltage", Type = SensorType.Voltage, Scale = 1 } },
+                { 55, new SmuSensorType { Name = "SoC Current", Type = SensorType.Current, Scale = 1 } },
+                { 71, new SmuSensorType { Name = "Fabric", Type = SensorType.Clock, Scale = 1 } },
+                { 75, new SmuSensorType { Name = "Uncore", Type = SensorType.Clock, Scale = 1 } },
+                { 79, new SmuSensorType { Name = "Memory", Type = SensorType.Clock, Scale = 1 } },
+                { 275, new SmuSensorType { Name = "VDDCR VDD", Type = SensorType.Voltage, Scale = 1 } },
+                { 58, new SmuSensorType { Name = "VDD Misc", Type = SensorType.Voltage, Scale = 1 } },
+                { 83, new SmuSensorType { Name = "VDDCR SoC", Type = SensorType.Voltage, Scale = 1 } },
+                { 259, new SmuSensorType { Name = "CLDO VDDG IOD", Type = SensorType.Voltage, Scale = 1 } },
+                { 261, new SmuSensorType { Name = "CLDO VDDG CCD", Type = SensorType.Voltage, Scale = 1 } },
+                { 269, new SmuSensorType { Name = "CLDO VDDP", Type = SensorType.Voltage, Scale = 1 } }
+            }
+        },
+        {
+            // Zen 5 (Fire Range).
+            0x00621202, new Dictionary<uint, SmuSensorType>
+            {
+                { 0, new SmuSensorType { Name = "CPU PPT Limit", Type = SensorType.Power, Scale = 1 } },
+                { 1, new SmuSensorType { Name = "CPU PPT", Type = SensorType.Power, Scale = 1 } },
+                { 2, new SmuSensorType { Name = "PPT Fast Limit", Type = SensorType.Power, Scale = 1 } },
+                { 3, new SmuSensorType { Name = "PPT Slow", Type = SensorType.Power, Scale = 1 } },
+                { 26, new SmuSensorType { Name = "PPT Fast", Type = SensorType.Power, Scale = 1 } },
+                { 8, new SmuSensorType { Name = "TDC Limit", Type = SensorType.Current, Scale = 1 } },
+                { 63, new SmuSensorType { Name = "EDC Limit", Type = SensorType.Current, Scale = 1 } },
+                { 9, new SmuSensorType { Name = "TDC", Type = SensorType.Current, Scale = 1 } },
+                { 51, new SmuSensorType { Name = "EDC", Type = SensorType.Current, Scale = 1 } },
+                { 10, new SmuSensorType { Name = "CPU Temperature Limit", Type = SensorType.Temperature, Scale = 1 } },
+                { 11, new SmuSensorType { Name = "Package", Type = SensorType.Temperature, Scale = 1 } },
+                { 595, new SmuSensorType { Name = "L3 (CCD1)", Type = SensorType.Temperature, Scale = 1 } },
+                { 596, new SmuSensorType { Name = "L3 (CCD2)", Type = SensorType.Temperature, Scale = 1 } },
+                { 52, new SmuSensorType { Name = "VDDCR VDD", Type = SensorType.Temperature, Scale = 1 } },
+                { 57, new SmuSensorType { Name = "VDDCR SoC", Type = SensorType.Temperature, Scale = 1 } },
+                { 62, new SmuSensorType { Name = "VDD Misc", Type = SensorType.Temperature, Scale = 1 } },
+                { 21, new SmuSensorType { Name = "SoC Power", Type = SensorType.Power, Scale = 1 } },
+                { 54, new SmuSensorType { Name = "SoC Voltage", Type = SensorType.Voltage, Scale = 1 } },
+                { 55, new SmuSensorType { Name = "SoC Current", Type = SensorType.Current, Scale = 1 } },
+                { 71, new SmuSensorType { Name = "Fabric", Type = SensorType.Clock, Scale = 1 } },
+                { 75, new SmuSensorType { Name = "Uncore", Type = SensorType.Clock, Scale = 1 } },
+                { 79, new SmuSensorType { Name = "Memory", Type = SensorType.Clock, Scale = 1 } },
+                { 58, new SmuSensorType { Name = "VDD Misc", Type = SensorType.Voltage, Scale = 1 } },
+                { 83, new SmuSensorType { Name = "VDDCR SoC", Type = SensorType.Voltage, Scale = 1 } },
+                { 259, new SmuSensorType { Name = "CLDO VDDG IOD", Type = SensorType.Voltage, Scale = 1 } },
+                { 261, new SmuSensorType { Name = "CLDO VDDG CCD", Type = SensorType.Voltage, Scale = 1 } },
+                { 269, new SmuSensorType { Name = "CLDO VDDP", Type = SensorType.Voltage, Scale = 1 } }
+            }
         }
     };
 
@@ -284,6 +350,26 @@ internal class RyzenSMU
         return _supportedPmTableVersions[_pmTableVersion];
     }
 
+    /// <summary>
+    /// Gets the PM table indices of the first core, the other cores follow it. Returns <see langword="false" /> when they are not known.
+    /// </summary>
+    public bool TryGetPerCoreIndices(out int voltageIndex, out int temperatureIndex)
+    {
+        switch (_pmTableVersion)
+        {
+            case 0x00620205:
+            case 0x00621202:
+                voltageIndex = 317;
+                temperatureIndex = 333;
+                return true;
+
+            default:
+                voltageIndex = -1;
+                temperatureIndex = -1;
+                return false;
+        }
+    }
+
     public bool IsPmTableLayoutDefined()
     {
         return _supportedPmTableVersions.ContainsKey(_pmTableVersion);
@@ -296,8 +382,8 @@ internal class RyzenSMU
 
         float[] table = ReadDramToArray();
 
-        // Fix for Zen+ empty values on first call.
-        if (table.Length == 0 || table[0] == 0)
+        // Fix for Zen+ empty values on first call. A single zero is not enough: index 0 is always zero in some layouts.
+        if (Array.TrueForAll(table, static value => value == 0))
         {
             Thread.Sleep(10);
             TransferTableToDram();
@@ -441,6 +527,11 @@ internal class RyzenSMU
 
                     case 0x00540104:
                         _pmTableSize = 0x950;
+                        break;
+
+                    case 0x00620205:
+                    case 0x00621202:
+                        _pmTableSize = 0x994;
                         break;
 
                     default:

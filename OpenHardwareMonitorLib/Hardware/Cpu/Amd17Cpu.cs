@@ -110,6 +110,7 @@ internal sealed class Amd17Cpu : AmdCpu
 
         private Sensor _ccdsAverageTemperature;
         private Sensor _ccdsMaxTemperature;
+        private readonly Sensor _coreVids;
         private DateTime _lastSampleTime = new(0);
         private uint _lastPwrValue;
 
@@ -132,6 +133,10 @@ internal sealed class Amd17Cpu : AmdCpu
             _cpu.ActivateSensor(_avgClock);
             _cpu.ActivateSensor(_avgClockEffcetive);
 
+            // Created only when supported, otherwise the identifiers of the following voltage sensors would change on all other CPUs.
+            if (_cpu._smu.TryGetPerCoreIndices(out _, out _))
+                _coreVids = new Sensor("Core VIDs", _cpu._sensorTypeIndex[SensorType.Voltage]++, SensorType.Voltage, _cpu, _cpu._settings);
+
             foreach (KeyValuePair<uint, RyzenSMU.SmuSensorType> sensor in _cpu._smu.GetPmTableStructure())
             {
                 _smuSensors.Add(sensor, new Sensor(sensor.Value.Name, _cpu._sensorTypeIndex[sensor.Value.Type]++, sensor.Value.Type, _cpu, _cpu._settings));
@@ -139,6 +144,8 @@ internal sealed class Amd17Cpu : AmdCpu
         }
 
         public List<NumaNode> Nodes { get; } = new();
+
+        public float[] PmTable { get; private set; } = [];
 
         public void UpdateSensors()
         {
@@ -395,13 +402,13 @@ internal sealed class Amd17Cpu : AmdCpu
 
             if (_cpu._smu.IsPmTableLayoutDefined())
             {
-                float[] smuData = _cpu._smu.GetPmTable();
+                PmTable = _cpu._smu.GetPmTable();
 
                 foreach (KeyValuePair<KeyValuePair<uint, RyzenSMU.SmuSensorType>, Sensor> sensor in _smuSensors)
                 {
-                    if (smuData.Length > sensor.Key.Key)
+                    if (PmTable.Length > sensor.Key.Key)
                     {
-                        sensor.Value.Value = smuData[sensor.Key.Key] * sensor.Key.Value.Scale;
+                        sensor.Value.Value = PmTable[sensor.Key.Key] * sensor.Key.Value.Scale;
                         if (sensor.Value.Value != 0)
                             _cpu.ActivateSensor(sensor.Value);
                     }
@@ -423,6 +430,13 @@ internal sealed class Amd17Cpu : AmdCpu
 
             double clock = Nodes.Average(x => x.EffectiveClock);
             _avgClockEffcetive.Value = (float)Math.Round(clock, 0);
+
+            if (_coreVids != null)
+            {
+                _coreVids.Value = Nodes.SelectMany(x => x.Cores).Average(x => x.PmTableVoltage);
+                if (_coreVids.Value.HasValue)
+                    _cpu.ActivateSensor(_coreVids);
+            }
         }
 
         private double GetTimeStampCounterMultiplier()
@@ -624,6 +638,7 @@ internal sealed class Amd17Cpu : AmdCpu
         private readonly Amd17Cpu _cpu;
         private readonly Sensor _multiplier;
         private readonly Sensor _power;
+        private readonly Sensor _temperature;
         private readonly Sensor _vcore;
         private ISensor _busSpeed;
         private DateTime _lastSampleTime = new(0);
@@ -632,6 +647,7 @@ internal sealed class Amd17Cpu : AmdCpu
         public double CoreClock { get; set; } = 0;
         public bool HasCoreClock => _clock.Value.HasValue;
         public double EffectiveClock { get; set; } = 0;
+        public float? PmTableVoltage { get; private set; }
 
         public Core(Amd17Cpu cpu, int id)
         {
@@ -642,6 +658,10 @@ internal sealed class Amd17Cpu : AmdCpu
             _multiplier = new Sensor("Core #" + CoreId, cpu._sensorTypeIndex[SensorType.Factor]++, SensorType.Factor, cpu, cpu._settings);
             _power = new Sensor("Core #" + CoreId + " (SMU)", cpu._sensorTypeIndex[SensorType.Power]++, SensorType.Power, cpu, cpu._settings);
             _vcore = new Sensor("Core #" + CoreId + " VID", cpu._sensorTypeIndex[SensorType.Voltage]++, SensorType.Voltage, cpu, cpu._settings);
+
+            // Created only when supported, otherwise the identifiers of the CCD temperature sensors would change on all other CPUs.
+            if (cpu._smu.TryGetPerCoreIndices(out _, out _))
+                _temperature = new Sensor("Core #" + CoreId, cpu._sensorTypeIndex[SensorType.Temperature]++, SensorType.Temperature, cpu, cpu._settings);
 
             cpu.ActivateSensor(_clock);
             cpu.ActivateSensor(_clockEffective);
@@ -768,7 +788,8 @@ internal sealed class Amd17Cpu : AmdCpu
             // Vcore voltage
             const double vidStep = 0.00625;
             double vcc = 1.550 - (vidStep * curCpuVid);
-            _vcore.Value = (float)vcc;
+            UpdatePmTableSensors();
+            _vcore.Value = PmTableVoltage ?? (float)vcc;
 
             // core power consumption
             //current delta time
@@ -800,6 +821,31 @@ internal sealed class Amd17Cpu : AmdCpu
 
                 if (!double.IsNaN(energy))
                     _power.Value = (float)energy;
+            }
+        }
+
+        private void UpdatePmTableSensors()
+        {
+            if (!_cpu._smu.TryGetPerCoreIndices(out int voltageIndex, out int temperatureIndex))
+                return;
+
+            float[] pmTable = _cpu._processor.PmTable;
+            int coreIndex = CoreId - 1;
+
+            voltageIndex += coreIndex;
+            float voltage = voltageIndex < pmTable.Length ? pmTable[voltageIndex] : 0;
+            PmTableVoltage = voltage is > 0.1f and < 3.0f ? voltage : null;
+
+            temperatureIndex += coreIndex;
+            float temperature = temperatureIndex < pmTable.Length ? pmTable[temperatureIndex] : 0;
+            if (temperature is > 0 and < 125)
+            {
+                _temperature.Value = temperature;
+                _cpu.ActivateSensor(_temperature);
+            }
+            else
+            {
+                _temperature.Value = null;
             }
         }
     }
