@@ -503,7 +503,7 @@ internal class HttpServer
     private async Task ServeResourceFileAsync(HttpListenerResponse response, string name, string ext)
     {
         // resource names do not support the hyphen
-        name = Assembly.GetExecutingAssembly().GetName().Name + ".Resources." +
+        name = Updater.ApplicationName + ".Resources." +
                name.Replace("custom-theme", "custom_theme");
 
         string[] names = Assembly.GetExecutingAssembly().GetManifestResourceNames();
@@ -544,7 +544,7 @@ internal class HttpServer
 
     private async Task ServeResourceImageAsync(HttpListenerResponse response, string name)
     {
-        name = Assembly.GetExecutingAssembly().GetName().Name + ".Resources." + name;
+        name = Updater.ApplicationName + ".Resources." + name;
 
         string[] names = Assembly.GetExecutingAssembly().GetManifestResourceNames();
 
