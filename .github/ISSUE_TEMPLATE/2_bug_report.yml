@@ -22,7 +22,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: Shown in `Help > About` and in the title of the main window.
+      description: Shown in `Help > About`.
       placeholder: e.g. 3.0.9513 x64
     validations:
       required: true
