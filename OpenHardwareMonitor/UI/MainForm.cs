@@ -1104,6 +1104,9 @@ internal sealed partial class MainForm : Form
                     item = new ToolStripMenuItem("Rename (F2)");
                     item.Click += delegate { nodeTextBoxText.BeginEdit(); };
                     treeContextMenu.Items.Add(item);
+
+                    if (node.HasCustomName)
+                        AddRevertNameMenuItem(node);
                 }
 
                 if (node.IsVisible)
@@ -1231,6 +1234,9 @@ internal sealed partial class MainForm : Form
                     item = new ToolStripMenuItem("Rename (F2)");
                     item.Click += delegate { nodeTextBoxText.BeginEdit(); };
                     treeContextMenu.Items.Add(item);
+
+                    if (hardwareNode.HasCustomName)
+                        AddRevertNameMenuItem(hardwareNode);
                 }
 
                 bool hardwareVisible = hardwareNode.IsVisible;
@@ -1242,6 +1248,17 @@ internal sealed partial class MainForm : Form
                 break;
             }
         }
+    }
+
+    private void AddRevertNameMenuItem(Node node)
+    {
+        var item = new ToolStripMenuItem("Revert to Default");
+        item.Click += delegate
+        {
+            node.Text = string.Empty;
+            treeView.Invalidate();
+        };
+        treeContextMenu.Items.Add(item);
     }
 
     private void SaveReportMenuItem_Click(object sender, EventArgs e)
