@@ -131,6 +131,8 @@ internal sealed partial class MainForm : Form
 
         treeModel.Nodes.Add(_root);
         treeView.Model = treeModel;
+        treeModel.StructureChanged += TreeModel_NodesRebuilt;
+        treeModel.NodesInserted += TreeModel_NodesRebuilt;
         treeView.DrawControl += (_, args) =>
         {
             // if (args.Node.IsSelected)
@@ -907,7 +909,7 @@ internal sealed partial class MainForm : Form
         if (!backgroundUpdater.IsBusy)
             backgroundUpdater.RunWorkerAsync();
 
-        RestoreCollapsedNodeState(treeView);
+        RestoreCollapsedNodeState(treeView.Root);
 
         if (_nextUpdateCheckTime != DateTime.MinValue && _nextUpdateCheckTime < DateTime.Now)
         {
@@ -959,21 +961,25 @@ internal sealed partial class MainForm : Form
 
         Bounds = newBounds;
 
-        RestoreCollapsedNodeState(treeView);
+        RestoreCollapsedNodeState(treeView.Root);
         treeView.Width += 1; //just to apply column auto-resize
     }
 
-    private void RestoreCollapsedNodeState(TreeViewAdv treeViewAdv)
+    // The tree view expands every node it rebuilds, so collapse the ones that were collapsed.
+    private void TreeModel_NodesRebuilt(object sender, TreePathEventArgs e)
     {
-        var collapsedHwNodes = treeViewAdv.AllNodes
-                                          .Where(n => n.IsExpanded && n.Tag is IExpandPersistNode expandPersistNode && !expandPersistNode.Expanded)
-                                          .OrderByDescending(n => n.Level)
-                                          .ToList();
+        TreeNodeAdv node = treeView.FindNode(e.Path);
+        if (node != null)
+            RestoreCollapsedNodeState(node);
+    }
 
-        foreach (TreeNodeAdv node in collapsedHwNodes)
-        {
+    private static void RestoreCollapsedNodeState(TreeNodeAdv node)
+    {
+        foreach (TreeNodeAdv child in node.Children)
+            RestoreCollapsedNodeState(child);
+
+        if (node.IsExpanded && node.Tag is IExpandPersistNode { Expanded: false })
             node.Collapse(false);
-        }
     }
 
     private void CloseApplication(object sender, EventArgs e)
